@@ -503,8 +503,12 @@
    window buttons. The space's name and the ⋯ menu aren't among those it counts, so in compact
    mode they went with it. The repeated id is to outrank Zen's rule. */
 :root[zen-compact-mode="true"] #zen-sidebar-top-buttons#zen-sidebar-top-buttons#zen-sidebar-top-buttons#zen-sidebar-top-buttons:has(> #PanelUI-button, > #zia-workspace-slot > .zen-current-workspace-indicator) {
-  max-height: none !important;
-  min-height: auto !important;
+  /* as tall as outside compact mode: unfolded, it grew down the sidebar */
+  flex: 0 0 auto !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  box-sizing: border-box !important;
   opacity: 1 !important;
   overflow: visible !important;
   pointer-events: auto !important;
