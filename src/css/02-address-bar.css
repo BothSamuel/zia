@@ -840,3 +840,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* the ⋯ menu at the far end of the sidebar's top row */
+#zen-sidebar-top-buttons > #PanelUI-button {
+  margin-inline-start: auto !important;
+  align-self: center !important;
+}

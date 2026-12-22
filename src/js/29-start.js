@@ -371,6 +371,7 @@
     safely("watchGlanceLinks", watchGlanceLinks);
     safely("watchGlanceGenie", watchGlanceGenie);
     safely("placeSidebarToggle", placeSidebarToggle);
+    safely("placeMenuButton", placeMenuButton);
     safely("watchButtonTooltips", watchButtonTooltips);
     safely("watchTipCards", watchTipCards);
     safely("watchSidebarPanels", watchSidebarPanels);

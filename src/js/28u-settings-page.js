@@ -132,7 +132,7 @@
     "zia.status-bar": ["Link previews", "Shows where a link goes, at the foot of the page, as you hover it."],
     "zia.window-buttons.hide": ["Hide window buttons", "For keyboard users."],
     "zia.window-buttons.dim": ["Dimmed window buttons", "They just dim on hover. Off: Windows' own."],
-    "zia.toolbar.menu-button": ["⋯ menu", "At the end of the toolbar."],
+    "zia.toolbar.menu-button": ["⋯ menu", "At the top of the sidebar."],
     "zia.features.media-player": ["Music player card", ""],
     "zia.media.keep-with-pip": ["Keep player with picture-in-picture", "The music player stays when its video pops out."],
     "zia.media.youtube-channel-art": ["YouTube channel art", "The player shows the channel's picture, not the video's."],

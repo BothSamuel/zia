@@ -713,7 +713,7 @@
   },
   {
     "type": "checkbox",
-    "label": "Show the ⋯ menu at the end of the toolbar",
+    "label": "Show the ⋯ menu",
     "property": "zia.toolbar.menu-button",
     "defaultValue": true
   },

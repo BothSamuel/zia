@@ -2290,6 +2290,41 @@
     Services.prefs.addObserver(SINGLE_TOOLBAR_PREF, onLayout);
     window.addEventListener("unload", () => Services.prefs.removeObserver(SINGLE_TOOLBAR_PREF, onLayout), { once: true });
   }
+
+  // ---------- The ⋯ menu, in the sidebar's top row (as in Dia)
+  // #PanelUI-button isn't a CustomizableUI widget, so the node itself is moved. It goes back to
+  // the toolbar whenever the sidebar can't show it: single toolbar, compact mode or collapsed.
+  function placeMenuButton() {
+    const button = document.getElementById("PanelUI-button");
+    const topButtons = document.getElementById("zen-sidebar-top-buttons");
+    if (!button || !topButtons) {
+      return;
+    }
+    const home = button.parentNode;
+    const next = button.nextSibling;
+    const root = document.documentElement;
+    const update = () => {
+      // Zen's own single toolbar places this button itself
+      if (root.getAttribute("zen-single-toolbar") === "true") {
+        return;
+      }
+      const wanted =
+        root.hasAttribute("zen-sidebar-expanded") && root.getAttribute("zen-compact-mode") !== "true";
+      if (wanted && button.parentNode !== topButtons) {
+        topButtons.append(button);
+      } else if (!wanted && button.parentNode === topButtons) {
+        home.insertBefore(button, next?.parentNode === home ? next : null);
+      }
+    };
+    const soon = () => setTimeout(() => safely("placeMenuButton", update), 300);
+    const watcher = new MutationObserver(soon);
+    watcher.observe(root, {
+      attributes: true,
+      attributeFilter: ["zen-sidebar-expanded", "zen-compact-mode", "zen-single-toolbar"],
+    });
+    window.addEventListener("unload", () => watcher.disconnect(), { once: true });
+    soon();
+  }
   function searchEngineHomePage(engine) {
     try {
       if (engine.searchForm) {
@@ -22845,7 +22880,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.status-bar": ["Link previews", "Shows where a link goes, at the foot of the page, as you hover it."],
     "zia.window-buttons.hide": ["Hide window buttons", "For keyboard users."],
     "zia.window-buttons.dim": ["Dimmed window buttons", "They just dim on hover. Off: Windows' own."],
-    "zia.toolbar.menu-button": ["⋯ menu", "At the end of the toolbar."],
+    "zia.toolbar.menu-button": ["⋯ menu", "At the top of the sidebar."],
     "zia.features.media-player": ["Music player card", ""],
     "zia.media.keep-with-pip": ["Keep player with picture-in-picture", "The music player stays when its video pops out."],
     "zia.media.youtube-channel-art": ["YouTube channel art", "The player shows the channel's picture, not the video's."],
@@ -23920,6 +23955,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     safely("watchGlanceLinks", watchGlanceLinks);
     safely("watchGlanceGenie", watchGlanceGenie);
     safely("placeSidebarToggle", placeSidebarToggle);
+    safely("placeMenuButton", placeMenuButton);
     safely("watchButtonTooltips", watchButtonTooltips);
     safely("watchTipCards", watchTipCards);
     safely("watchSidebarPanels", watchSidebarPanels);

@@ -1407,6 +1407,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* the ⋯ menu at the far end of the sidebar's top row */
+#zen-sidebar-top-buttons > #PanelUI-button {
+  margin-inline-start: auto !important;
+  align-self: center !important;
+}
 /* picking a site's toolbar colour (01b); under the id so the squircles beat 00's round corners */
 #zia-color-pick {
   position: absolute;
