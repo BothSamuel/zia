@@ -2293,7 +2293,8 @@
 
   // ---------- The ⋯ menu, in the sidebar's top row (as in Dia)
   // #PanelUI-button isn't a CustomizableUI widget, so the node itself is moved. It goes back to
-  // the toolbar whenever the sidebar can't show it: single toolbar, compact mode or collapsed.
+  // the toolbar only with the sidebar collapsed. In compact mode it stays in the sidebar, and the
+  // whole top row (space name included) is kept inside it.
   function placeMenuButton() {
     const button = document.getElementById("PanelUI-button");
     const topButtons = document.getElementById("zen-sidebar-top-buttons");
@@ -2308,8 +2309,12 @@
       if (root.getAttribute("zen-single-toolbar") === "true") {
         return;
       }
-      const wanted =
-        root.hasAttribute("zen-sidebar-expanded") && root.getAttribute("zen-compact-mode") !== "true";
+      const wanted = root.getAttribute("zen-sidebar-expanded") === "true";
+      const titlebar = document.getElementById("titlebar");
+      // Zen can leave the top row in the toolbar in compact mode: bring it back to the sidebar
+      if (wanted && root.getAttribute("zen-compact-mode") === "true" && titlebar && topButtons.parentNode !== titlebar) {
+        titlebar.prepend(topButtons);
+      }
       if (wanted && button.parentNode !== topButtons) {
         topButtons.append(button);
       } else if (!wanted && button.parentNode === topButtons) {
@@ -2322,6 +2327,10 @@
       attributes: true,
       attributeFilter: ["zen-sidebar-expanded", "zen-compact-mode", "zen-single-toolbar"],
     });
+    const navBar = document.getElementById("nav-bar");
+    if (navBar) {
+      watcher.observe(navBar, { childList: true });
+    }
     window.addEventListener("unload", () => watcher.disconnect(), { once: true });
     soon();
   }
